@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscrição — Masterclasses de Música | Recanto do Rio Pardo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1815;
+    --stage:#211d19;
+    --stage-2:#2c2621;
+    --paper:#efe9dc;
+    --paper-2:#e2dac9;
+    --brass:#b08a4e;
+    --brass-light:#d4b06f;
+    --wine:#6e2b2b;
+    --wine-light:#8a3a3a;
+    --line: rgba(239,233,220,0.22);
+    --line-dark: rgba(27,24,21,0.15);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--stage);
+    color: var(--paper);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    background: var(--stage);
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 40px 48px;
+    background:
+      radial-gradient(120% 90% at 78% 15%, rgba(176,138,78,0.16), transparent 60%),
+      linear-gradient(160deg, #262119 0%, #1b1815 65%);
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-size:12px;
+    letter-spacing:0.42em;
+    text-transform:uppercase;
+    color: var(--brass-light);
+    margin:0 0 18px;
+  }
+  .hero h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size:clamp(38px,7vw,54px);
+    line-height:1.05;
+    margin:0 0 22px;
+    color:var(--paper);
+    letter-spacing:0.01em;
+  }
+  .hero h1 em{
+    display:block;
+    font-style:normal;
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    font-size:15px;
+    color: var(--brass-light);
+    margin-bottom:10px;
+  }
+  .hero p.lede{
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    line-height:1.55;
+    max-width:56ch;
+    color: rgba(239,233,220,0.86);
+    margin:0 0 28px;
+  }
+  .facts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 28px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+  }
+  .fact{
+    font-size:13px;
+    letter-spacing:0.03em;
+    color: var(--paper);
+    opacity:0.88;
+  }
+  .fact b{
+    display:block;
+    font-family:'Jost',sans-serif;
+    font-size:10px;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color: var(--brass-light);
+    font-weight:500;
+    margin-bottom:4px;
+  }
+
+  /* perforated ticket seam */
+  .seam{
+    position:relative;
+    height:0;
+  }
+  .seam::before{
+    content:"";
+    position:absolute;
+    left:0; right:0; top:-1px;
+    border-top:2px dashed rgba(239,233,220,0.28);
+  }
+  .seam .notch{
+    position:absolute;
+    top:-13px;
+    width:26px;height:26px;
+    border-radius:50%;
+    background: var(--stage);
+  }
+  .seam .notch.l{ left:-13px; }
+  .seam .notch.r{ right:-13px; }
+
+  /* ---------- PROFESSORS ---------- */
+  .professors{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background: var(--stage-2);
+  }
+  .prof{
+    padding:30px 32px;
+    border-bottom:1px solid var(--line);
+  }
+  .prof:first-child{ border-right:1px solid var(--line); }
+  .prof .tag{
+    font-size:10px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--brass-light);
+    margin-bottom:8px;
+  }
+  .prof h3{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0 0 8px;
+    color:var(--paper);
+  }
+  .prof p{
+    font-size:13.5px;
+    line-height:1.6;
+    color:rgba(239,233,220,0.72);
+    margin:0;
+  }
+
+  /* ---------- FORM (paper section) ---------- */
+  .ticket-body{
+    background: var(--paper);
+    color: var(--ink);
+    padding:44px 40px 56px;
+  }
+  .section-label{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:0 0 22px;
+  }
+  .section-label .n{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:26px;
+    color: var(--wine);
+  }
+  .section-label span.t{
+    font-size:11px;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color: rgba(27,24,21,0.55);
+  }
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--line-dark);
+  }
+
+  fieldset{ border:none; padding:0; margin:0 0 40px; }
+
+  .choice-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:8px;
+  }
+  .choice-card{
+    position:relative;
+    border:1px solid var(--line-dark);
+    background:#fff;
+    padding:16px 16px 16px 46px;
+    cursor:pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .choice-card:hover{ border-color: var(--brass); }
+  .choice-card input{
+    position:absolute;
+    left:16px; top:18px;
+    accent-color: var(--wine);
+    width:16px;height:16px;
+  }
+  .choice-card .ct{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:18px;
+    display:block;
+  }
+  .choice-card .cs{
+    font-size:12px;
+    color: rgba(27,24,21,0.6);
+  }
+  .choice-card:has(input:checked){
+    border-color: var(--wine);
+    background: #fbf3ee;
+  }
+
+  label.field{ display:block; margin-bottom:20px; }
+  label.field .lab{
+    display:block;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color: rgba(27,24,21,0.55);
+    margin-bottom:8px;
+  }
+  input[type=text], input[type=email], select{
+    width:100%;
+    font-family:'Jost',sans-serif;
+    font-size:16px;
+    font-weight:400;
+    color: var(--ink);
+    background: #fff;
+    border:none;
+    border-bottom:1.5px solid rgba(27,24,21,0.28);
+    padding:10px 4px;
+    outline:none;
+    transition: border-color .15s ease;
+    appearance:none;
+    -webkit-appearance:none;
+    border-radius:0;
+  }
+  select{
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%231b1815' d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 4px center;
+    background-size:20px;
+    padding-right:26px;
+  }
+  input:focus, select:focus{ border-bottom-color: var(--wine); }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:0 24px; }
+  .hint{ font-size:12px; color:rgba(27,24,21,0.5); margin-top:6px; }
+  .err{ font-size:12px; color:var(--wine); margin-top:6px; display:none; }
+
+  /* summary / payment */
+  .summary{
+    background:#fff;
+    border:1px solid var(--line-dark);
+    padding:22px 24px;
+    margin-bottom:28px;
+  }
+  .summary h4{
+    margin:0 0 14px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:19px;
+    font-weight:600;
+  }
+  .summary .row{
+    display:flex;
+    justify-content:space-between;
+    font-size:13.5px;
+    padding:7px 0;
+    border-bottom:1px dotted var(--line-dark);
+    gap:16px;
+  }
+  .summary .row:last-child{ border-bottom:none; }
+  .summary .row .k{ color:rgba(27,24,21,0.55); }
+  .summary .row .v{ text-align:right; font-weight:500; }
+
+  .cta{
+    width:100%;
+    background: var(--wine);
+    color: var(--paper);
+    border:none;
+    font-family:'Jost',sans-serif;
+    font-size:14px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:500;
+    padding:17px 20px;
+    cursor:pointer;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .cta:hover{ background: var(--wine-light); }
+  .cta:active{ transform: translateY(1px); }
+  .cta:disabled{ background:#b9ac9a; cursor:not-allowed; }
+
+  .footnote{
+    margin-top:16px;
+    font-size:11.5px;
+    line-height:1.6;
+    color: rgba(27,24,21,0.55);
+    text-align:center;
+  }
+
+  /* success state */
+  .success{
+    display:none;
+    text-align:center;
+    padding:10px 6px 4px;
+  }
+  .success .stamp{
+    display:inline-block;
+    border:2px solid var(--wine);
+    color:var(--wine);
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    transform: rotate(-3deg);
+    margin-bottom:18px;
+  }
+  .success h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:26px;
+    font-weight:600;
+    margin:0 0 10px;
+  }
+  .success p{ font-size:14px; color:rgba(27,24,21,0.7); line-height:1.6; max-width:44ch; margin:0 auto 24px; }
+  .pay-btn{
+    display:inline-block;
+    background: var(--brass);
+    color:#1b1815;
+    text-decoration:none;
+    font-size:13px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:500;
+    padding:15px 30px;
+  }
+  .pay-btn:hover{ background: var(--brass-light); }
+
+  /* organizers footer */
+  .org{
+    background: var(--stage);
+    padding:26px 40px 34px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .org .who{
+    font-size:11px;
+    letter-spacing:0.1em;
+    color: rgba(239,233,220,0.55);
+  }
+  .org .who b{ color: var(--brass-light); font-weight:500; }
+  .org .contact{
+    font-size:12px;
+    color: rgba(239,233,220,0.7);
+  }
+
+  @media (max-width:600px){
+    .hero{ padding:44px 22px 34px; }
+    .professors{ grid-template-columns:1fr; }
+    .prof:first-child{ border-right:none; }
+    .ticket-body{ padding:34px 22px 44px; }
+    .choice-row{ grid-template-columns:1fr; }
+    .row2{ grid-template-columns:1fr; }
+    .org{ padding:22px; flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="eyebrow">Recanto do Rio Pardo · Ribeirão Preto, SP</p>
+    <h1><em>Uma tarde de música</em>Masterclasses de<br>Violino &amp; Trompa</h1>
+    <p class="lede">Duas masterclasses simultâneas — violino com Suelen Cristina Mendonça Lima, e trompa &amp; naipe de metais com Everson de Oliveira. Abertas a participantes ativos e ouvintes, com certificado de participação incluso.</p>
+    <div class="facts">
+      <div class="fact"><b>Data</b>15 de agosto</div>
+      <div class="fact"><b>Horário</b>14h</div>
+      <div class="fact"><b>Local</b>Condomínio Recanto do Rio Pardo — Ribeirão Preto, SP</div>
+      <div class="fact"><b>Vagas</b>Limitadas</div>
+    </div>
+  </div>
+
+  <div class="seam"><span class="notch l"></span><span class="notch r"></span></div>
+
+  <!-- PROFESSORS -->
+  <div class="professors">
+    <div class="prof">
+      <p class="tag">Masterclass de Violino</p>
+      <h3>Suelen Cristina Mendonça Lima</h3>
+      <p>Bacharel em Música pela Unicamp e Academia da OSESP, com mestrado em Performance Musical pela University of New Mexico. Orquestra Filarmônica de Goiás e professora substituta na UFG.</p>
+    </div>
+    <div class="prof">
+      <p class="tag">Masterclass de Trompa e metais</p>
+      <h3>Everson de Oliveira</h3>
+      <p>Formado pelo Centro Tom Jobim (ULM), com aperfeiçoamento na Brass Academy de Alicante, Espanha. Orquestra Filarmônica de Goiás e professor na Escola do Futuro em Artes Basileu França.</p>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <form class="ticket-body" id="regForm" novalidate>
+
+    <div class="section-label"><span class="n">I</span><span class="t">Escolha sua masterclass</span></div>
+    <fieldset>
+      <div class="choice-row">
+        <label class="choice-card">
+          <input type="radio" name="masterclass" value="Violino" required>
+          <span class="ct">Violino</span>
+          <span class="cs">com Suelen Cristina Mendonça Lima</span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="masterclass" value="Trompa e naipe de metais" required>
+          <span class="ct">Trompa &amp; metais</span>
+          <span class="cs">com Everson de Oliveira</span>
+        </label>
+      </div>
+      <p class="err" id="err-masterclass">Selecione uma masterclass.</p>
+    </fieldset>
+
+    <div class="section-label"><span class="n">II</span><span class="t">Seus dados</span></div>
+    <fieldset>
+      <label class="field">
+        <span class="lab">Nome completo</span>
+        <input type="text" id="nome" name="nome" required placeholder="Como está no seu documento">
+        <p class="err" id="err-nome">Informe seu nome completo.</p>
+      </label>
+
+      <div class="row2">
+        <label class="field">
+          <span class="lab">RG</span>
+          <input type="text" id="rg" name="rg" required placeholder="00.000.000-0">
+          <p class="err" id="err-rg">Informe o número do RG.</p>
+        </label>
+        <label class="field">
+          <span class="lab">E-mail</span>
+          <input type="email" id="email" name="email" required placeholder="voce@email.com">
+          <p class="err" id="err-email">Informe um e-mail válido.</p>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="section-label"><span class="n">III</span><span class="t">Participação e instrumento</span></div>
+    <fieldset>
+      <div class="choice-row">
+        <label class="choice-card">
+          <input type="radio" name="tipo" value="Aluno ativo" required>
+          <span class="ct">Aluno ativo</span>
+          <span class="cs">Toca durante a masterclass</span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="tipo" value="Ouvinte" required>
+          <span class="ct">Ouvinte</span>
+          <span class="cs">Assiste e participa das trocas</span>
+        </label>
+      </div>
+      <p class="err" id="err-tipo">Selecione o tipo de participação.</p>
+
+      <label class="field" style="margin-top:6px;">
+        <span class="lab">Instrumento</span>
+        <select id="instrumento" name="instrumento" required>
+          <option value="" disabled selected>Selecione a masterclass acima primeiro</option>
+        </select>
+        <p class="err" id="err-instrumento">Selecione seu instrumento.</p>
+      </label>
+    </fieldset>
+
+    <!-- SUMMARY + PAYMENT -->
+    <div class="section-label"><span class="n">IV</span><span class="t">Confirmação e pagamento</span></div>
+
+    <div class="summary">
+      <h4>Resumo da inscrição</h4>
+      <div class="row"><span class="k">Masterclass</span><span class="v" id="s-mc">—</span></div>
+      <div class="row"><span class="k">Nome</span><span class="v" id="s-nome">—</span></div>
+      <div class="row"><span class="k">Participação</span><span class="v" id="s-tipo">—</span></div>
+      <div class="row"><span class="k">Instrumento</span><span class="v" id="s-instr">—</span></div>
+    </div>
+
+    <div id="preSuccess">
+      <button type="submit" class="cta">Confirmar inscrição e ir para pagamento</button>
+      <p class="footnote">Ao confirmar, você será direcionado para concluir o pagamento. Certificado de participação incluso.</p>
+    </div>
+
+    <div class="success" id="success">
+      <span class="stamp">Inscrição registrada</span>
+      <h3>Falta só o pagamento, <span id="s-nome2"></span>.</h3>
+      <p>Sua vaga na masterclass de <b id="s-mc2"></b> fica reservada ao confirmarmos o pagamento. Toque no botão abaixo para concluir.</p>
+      <a href="#" id="payBtn" class="pay-btn" target="_blank" rel="noopener">Ir para o pagamento</a>
+      <p class="footnote" style="margin-top:22px;">Dúvidas? Fale com Diego Albuquerque pelo WhatsApp (16) 99243-5581.</p>
+    </div>
+
+  </form>
+
+  <!-- ORGANIZERS -->
+  <div class="org">
+    <div class="who">Organização · <b>Diego Albuquerque</b> &amp; <b>Roberto Lima</b></div>
+    <div class="contact">diegoajsilva1@hotmail.com &nbsp;·&nbsp; (16) 99243-5581</div>
+  </div>
+
+</div>
+
+<script>
+  // ---- EDIT HERE: replace with the real payment link(s) before publishing ----
+  const PAYMENT_LINKS = {
+    "Violino": "https://SEU-LINK-DE-PAGAMENTO-VIOLINO.com",
+    "Trompa e naipe de metais": "https://SEU-LINK-DE-PAGAMENTO-TROMPA.com"
+  };
+
+  // ---- EDIT HERE: paste the URL you get after deploying the Google Apps Script web app ----
+  const SHEET_WEBAPP_URL = https://script.google.com/macros/s/AKfycbxVvn8sYMK0brGyZ0elUC9n9quHVC2T8NfCKBU1-tacgDDtaoRa4Ccmj7ox_uGRGu2h1A/exec;
+
+  // Sends one registration to the Google Sheet. Uses no-cors because Apps Script
+  // web apps don't return CORS headers by default — we can't read the response,
+  // but the row still gets written on the sheet's side.
+  function sendToSheet(data){
+    if(!SHEET_WEBAPP_URL || SHEET_WEBAPP_URL.indexOf('COLE_AQUI') === 0){
+      console.warn('SHEET_WEBAPP_URL não configurada — a inscrição não será salva na planilha.');
+      return Promise.resolve();
+    }
+    return fetch(SHEET_WEBAPP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    }).catch(err => console.error('Falha ao enviar para a planilha:', err));
+  }
+
+  const INSTRUMENTS = {
+    "Violino": ["Violino"],
+    "Trompa e naipe de metais": ["Trompa", "Trompete", "Flugelhorn", "Tuba", "Trombone", "Outro instrumento de metal"]
+  };
+
+  const form = document.getElementById('regForm');
+  const instrumentoSel = document.getElementById('instrumento');
+
+  form.querySelectorAll('input[name="masterclass"]').forEach(r => {
+    r.addEventListener('change', () => {
+      const mc = r.value;
+      instrumentoSel.innerHTML = '<option value="" disabled selected>Selecione seu instrumento</option>' +
+        INSTRUMENTS[mc].map(i => `<option value="${i}">${i}</option>`).join('');
+      updateSummary();
+    });
+  });
+
+  ['nome','rg','email','instrumento'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', updateSummary);
+  });
+  form.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener('change', updateSummary));
+
+  function updateSummary(){
+    const mc = form.querySelector('input[name="masterclass"]:checked');
+    const tipo = form.querySelector('input[name="tipo"]:checked');
+    document.getElementById('s-mc').textContent = mc ? mc.value : '—';
+    document.getElementById('s-nome').textContent = document.getElementById('nome').value || '—';
+    document.getElementById('s-tipo').textContent = tipo ? tipo.value : '—';
+    document.getElementById('s-instr').textContent = instrumentoSel.value || '—';
+  }
+
+  function showError(id, show){
+    document.getElementById('err-'+id).style.display = show ? 'block' : 'none';
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+
+    const mc = form.querySelector('input[name="masterclass"]:checked');
+    showError('masterclass', !mc); if(!mc) valid = false;
+
+    const nome = document.getElementById('nome').value.trim();
+    showError('nome', nome.length < 3); if(nome.length < 3) valid = false;
+
+    const rg = document.getElementById('rg').value.trim();
+    showError('rg', rg.length < 4); if(rg.length < 4) valid = false;
+
+    const email = document.getElementById('email').value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    showError('email', !emailOk); if(!emailOk) valid = false;
+
+    const tipo = form.querySelector('input[name="tipo"]:checked');
+    showError('tipo', !tipo); if(!tipo) valid = false;
+
+    const instrumento = instrumentoSel.value;
+    showError('instrumento', !instrumento); if(!instrumento) valid = false;
+
+    if(!valid) return;
+
+    updateSummary();
+
+    const submitBtn = form.querySelector('.cta');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando…';
+
+    sendToSheet({
+      timestamp: new Date().toISOString(),
+      masterclass: mc.value,
+      nome: nome,
+      rg: rg,
+      email: email,
+      tipo: tipo.value,
+      instrumento: instrumento
+    }).finally(() => {
+      document.getElementById('s-nome2').textContent = nome.split(' ')[0];
+      document.getElementById('s-mc2').textContent = mc.value;
+      document.getElementById('payBtn').href = PAYMENT_LINKS[mc.value] || '#';
+
+      document.getElementById('preSuccess').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+      document.getElementById('success').scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  });
+</script>
+</body>
+</html>
