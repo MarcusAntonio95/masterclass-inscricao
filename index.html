@@ -128,6 +128,29 @@
   .seam .notch.l{ left:-13px; }
   .seam .notch.r{ right:-13px; }
 
+  /* ---------- MAP ---------- */
+  .map-section{
+    background: var(--stage-2);
+    border-bottom:1px solid var(--line);
+  }
+  .map-section iframe{ filter: saturate(0.85) contrast(1.02); }
+  .map-caption{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px 16px;
+    padding:14px 32px;
+    font-size:12px;
+    color: rgba(239,233,220,0.65);
+  }
+  .map-caption a{
+    color: var(--brass-light);
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .map-caption a:hover{ text-decoration:underline; }
+
   /* ---------- PROFESSORS ---------- */
   .professors{
     display:grid;
@@ -410,6 +433,7 @@
     .choice-row{ grid-template-columns:1fr; }
     .row2{ grid-template-columns:1fr; }
     .org{ padding:22px; flex-direction:column; align-items:flex-start; }
+    .map-caption{ padding:14px 22px; }
   }
 </style>
 </head>
@@ -424,12 +448,26 @@
     <div class="facts">
       <div class="fact"><b>Data</b>15 de agosto</div>
       <div class="fact"><b>Horário</b>14h</div>
-      <div class="fact"><b>Local</b>Condomínio Recanto do Rio Pardo — Ribeirão Preto, SP</div>
+      <div class="fact"><b>Local</b><a href="https://www.google.com/maps/search/?api=1&query=-21.0567867,-47.8252328" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Condomínio Recanto do Rio Pardo — Ribeirão Preto, SP</a></div>
+      <div class="fact"><b>Valor</b><span id="fact-valor">—</span></div>
       <div class="fact"><b>Vagas</b>Limitadas</div>
     </div>
   </div>
 
   <div class="seam"><span class="notch l"></span><span class="notch r"></span></div>
+
+  <!-- MAP -->
+  <div class="map-section">
+    <iframe
+      src="https://www.google.com/maps?q=-21.0567867,-47.8252328&z=15&output=embed"
+      width="100%" height="220" style="border:0;display:block;" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade" title="Localização do evento">
+    </iframe>
+    <div class="map-caption">
+      <span>Rod. Anhanguera, Km 326 — Recanto do Rio Pardo, Ribeirão Preto/Jardinópolis, SP</span>
+      <a href="https://www.google.com/maps/search/?api=1&query=-21.0567867,-47.8252328" target="_blank" rel="noopener">Abrir no Google Maps →</a>
+    </div>
+  </div>
 
   <!-- PROFESSORS -->
   <div class="professors">
@@ -581,6 +619,11 @@
   // no app do banco na hora de pagar; ou coloque um número fixo, ex: 80.00
   const PIX_VALOR = 50.00;
   // ================================================================
+
+  // Mostra o valor da inscrição lá no topo da página também.
+  document.getElementById('fact-valor').textContent = PIX_VALOR
+    ? `R$ ${Number(PIX_VALOR).toFixed(2).replace('.', ',')}`
+    : 'A combinar';
 
   function crc16(payload){
     let crc = 0xFFFF;
