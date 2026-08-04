@@ -238,7 +238,7 @@
     color: rgba(27,24,21,0.55);
     margin-bottom:8px;
   }
-  input[type=text], input[type=email], select{
+  input[type=text], input[type=email], input[type=tel], select{
     width:100%;
     font-family:'Jost',sans-serif;
     font-size:16px;
@@ -354,6 +354,32 @@
     padding:15px 30px;
   }
   .pay-btn:hover{ background: var(--brass-light); }
+  .pay-btn:disabled{ background:#c9bda0; cursor:default; }
+
+  .qr-box{
+    width:200px;
+    margin:6px auto 22px;
+    padding:14px;
+    background:#fff;
+    border:1px solid var(--line-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:200px;
+  }
+  .qr-box img, .qr-box canvas{ display:block; width:100%; height:auto; }
+
+  textarea.pix-code{
+    width:100%;
+    font-family:'Jost',sans-serif;
+    font-size:12.5px;
+    color: var(--ink);
+    background:#fff;
+    border:1px solid rgba(27,24,21,0.28);
+    padding:10px;
+    resize:none;
+    word-break:break-all;
+  }
 
   /* organizers footer */
   .org{
@@ -459,6 +485,12 @@
           <p class="err" id="err-email">Informe um e-mail válido.</p>
         </label>
       </div>
+
+      <label class="field">
+        <span class="lab">Celular (com DDD)</span>
+        <input type="tel" id="celular" name="celular" required placeholder="(16) 99999-9999">
+        <p class="err" id="err-celular">Informe um celular válido, com DDD.</p>
+      </label>
     </fieldset>
 
     <div class="section-label"><span class="n">III</span><span class="t">Participação e instrumento</span></div>
@@ -493,6 +525,7 @@
       <h4>Resumo da inscrição</h4>
       <div class="row"><span class="k">Masterclass</span><span class="v" id="s-mc">—</span></div>
       <div class="row"><span class="k">Nome</span><span class="v" id="s-nome">—</span></div>
+      <div class="row"><span class="k">Celular</span><span class="v" id="s-celular">—</span></div>
       <div class="row"><span class="k">Participação</span><span class="v" id="s-tipo">—</span></div>
       <div class="row"><span class="k">Instrumento</span><span class="v" id="s-instr">—</span></div>
     </div>
@@ -505,8 +538,17 @@
     <div class="success" id="success">
       <span class="stamp">Inscrição registrada</span>
       <h3>Falta só o pagamento, <span id="s-nome2"></span>.</h3>
-      <p>Sua vaga na masterclass de <b id="s-mc2"></b> fica reservada ao confirmarmos o pagamento. Toque no botão abaixo para concluir.</p>
-      <a href="#" id="payBtn" class="pay-btn" target="_blank" rel="noopener">Ir para o pagamento</a>
+      <p>Sua vaga na masterclass de <b id="s-mc2"></b> fica reservada ao confirmarmos o pagamento. Escaneie o QR Code com o app do seu banco ou use o Pix Copia e Cola abaixo.</p>
+
+      <div id="qrcode" class="qr-box"></div>
+
+      <label class="field" style="max-width:420px;margin:0 auto 10px;text-align:left;">
+        <span class="lab">Pix copia e cola</span>
+        <textarea id="pixCode" class="pix-code" readonly rows="3"></textarea>
+      </label>
+      <button type="button" id="copyPixBtn" class="pay-btn" style="border:none;cursor:pointer;">Copiar código Pix</button>
+      <p class="footnote" id="pixValueNote" style="margin-top:14px;"></p>
+
       <p class="footnote" style="margin-top:22px;">Dúvidas? Fale com Diego Albuquerque pelo WhatsApp (16) 99243-5581.</p>
     </div>
 
@@ -520,15 +562,95 @@
 
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-  // ---- EDIT HERE: replace with the real payment link(s) before publishing ----
-  const PAYMENT_LINKS = {
-    "Violino": "https://SEU-LINK-DE-PAGAMENTO-VIOLINO.com",
-    "Trompa e naipe de metais": "https://SEU-LINK-DE-PAGAMENTO-TROMPA.com"
-  };
+  // ================================================================
+  // EDIT HERE — dados do Pix. Confira/edite antes de publicar:
+  // ================================================================
+  // Chave Pix. O que você passou (11 62249875) parece incompleto para
+  // uma chave-telefone (falta o 9º dígito e o +55). Confirme copiando a
+  // chave diretamente do app do Sicredi e cole aqui exatamente como está.
+  const PIX_KEY = "11 62249875";
+
+  // Nome do titular da conta, até 25 caracteres.
+  const PIX_NAME = "Diego Albuquerque";
+
+  // Cidade do titular no cadastro do banco, até 15 caracteres, sem acento.
+  // PLACEHOLDER — troque pela cidade real da conta no Sicredi.
+  const PIX_CITY = "RIBEIRAO PRETO";
+
+  // Valor da inscrição em reais. Deixe null para a pessoa digitar o valor
+  // no app do banco na hora de pagar; ou coloque um número fixo, ex: 80.00
+  const PIX_VALOR = null;
+  // ================================================================
+
+  function crc16(payload){
+    let crc = 0xFFFF;
+    for(let i=0;i<payload.length;i++){
+      crc ^= payload.charCodeAt(i) << 8;
+      for(let j=0;j<8;j++){
+        crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+        crc &= 0xFFFF;
+      }
+    }
+    return crc.toString(16).toUpperCase().padStart(4,'0');
+  }
+
+  function tlv(id, value){
+    const len = String(value).length.toString().padStart(2,'0');
+    return `${id}${len}${value}`;
+  }
+
+  function stripAccents(str){
+    return str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+  }
+
+  function buildPixPayload(){
+    const key = PIX_KEY.replace(/\s+/g,'');
+    const merchantAccount =
+      tlv('00','br.gov.bcb.pix') +
+      tlv('01', key);
+
+    let payload =
+      tlv('00','01') +
+      tlv('01','11') +
+      tlv('26', merchantAccount) +
+      tlv('52','0000') +
+      tlv('53','986') +
+      (PIX_VALOR ? tlv('54', Number(PIX_VALOR).toFixed(2)) : '') +
+      tlv('58','BR') +
+      tlv('59', stripAccents(PIX_NAME).slice(0,25)) +
+      tlv('60', stripAccents(PIX_CITY).slice(0,15)) +
+      tlv('62', tlv('05','***')) +
+      '6304';
+
+    return payload + crc16(payload);
+  }
+
+  function renderPix(){
+    const code = buildPixPayload();
+    document.getElementById('pixCode').value = code;
+    document.getElementById('qrcode').innerHTML = '';
+    new QRCode(document.getElementById('qrcode'), { text: code, width: 172, height: 172 });
+    document.getElementById('pixValueNote').textContent = PIX_VALOR
+      ? `Valor da inscrição: R$ ${Number(PIX_VALOR).toFixed(2).replace('.', ',')}`
+      : 'Digite o valor da inscrição no app do seu banco ao pagar.';
+  }
+
+  document.getElementById('copyPixBtn').addEventListener('click', () => {
+    const field = document.getElementById('pixCode');
+    field.select();
+    navigator.clipboard.writeText(field.value).then(() => {
+      const btn = document.getElementById('copyPixBtn');
+      const original = btn.textContent;
+      btn.textContent = 'Copiado!';
+      setTimeout(() => btn.textContent = original, 1800);
+    });
+  });
 
   // ---- EDIT HERE: paste the URL you get after deploying the Google Apps Script web app ----
   const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxVvn8sYMK0brGyZ0elUC9n9quHVC2T8NfCKBU1-tacgDDtaoRa4Ccmj7ox_uGRGu2h1A/exec";
+
   // Sends one registration to the Google Sheet. Uses no-cors because Apps Script
   // web apps don't return CORS headers by default — we can't read the response,
   // but the row still gets written on the sheet's side.
@@ -562,7 +684,7 @@
     });
   });
 
-  ['nome','rg','email','instrumento'].forEach(id=>{
+  ['nome','rg','email','celular','instrumento'].forEach(id=>{
     document.getElementById(id).addEventListener('input', updateSummary);
   });
   form.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener('change', updateSummary));
@@ -572,6 +694,7 @@
     const tipo = form.querySelector('input[name="tipo"]:checked');
     document.getElementById('s-mc').textContent = mc ? mc.value : '—';
     document.getElementById('s-nome').textContent = document.getElementById('nome').value || '—';
+    document.getElementById('s-celular').textContent = document.getElementById('celular').value || '—';
     document.getElementById('s-tipo').textContent = tipo ? tipo.value : '—';
     document.getElementById('s-instr').textContent = instrumentoSel.value || '—';
   }
@@ -597,6 +720,10 @@
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     showError('email', !emailOk); if(!emailOk) valid = false;
 
+    const celular = document.getElementById('celular').value.trim();
+    const celularDigits = celular.replace(/\D/g,'');
+    showError('celular', celularDigits.length < 10); if(celularDigits.length < 10) valid = false;
+
     const tipo = form.querySelector('input[name="tipo"]:checked');
     showError('tipo', !tipo); if(!tipo) valid = false;
 
@@ -617,12 +744,14 @@
       nome: nome,
       rg: rg,
       email: email,
+      celular: celular,
       tipo: tipo.value,
-      instrumento: instrumento
+      instrumento: instrumento,
+      status: 'Não Pago'
     }).finally(() => {
       document.getElementById('s-nome2').textContent = nome.split(' ')[0];
       document.getElementById('s-mc2').textContent = mc.value;
-      document.getElementById('payBtn').href = PAYMENT_LINKS[mc.value] || '#';
+      renderPix();
 
       document.getElementById('preSuccess').style.display = 'none';
       document.getElementById('success').style.display = 'block';
