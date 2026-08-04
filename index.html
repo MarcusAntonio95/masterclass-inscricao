@@ -570,18 +570,18 @@
   // Chave Pix. O que você passou (11 62249875) parece incompleto para
   // uma chave-telefone (falta o 9º dígito e o +55). Confirme copiando a
   // chave diretamente do app do Sicredi e cole aqui exatamente como está.
-  const PIX_KEY = "11 62249875";
+  const PIX_KEY = "16 992435581";
 
   // Nome do titular da conta, até 25 caracteres.
-  const PIX_NAME = "Diego Albuquerque";
+  const PIX_NAME = "Diego Albuquerque Januário da Silva";
 
   // Cidade do titular no cadastro do banco, até 15 caracteres, sem acento.
   // PLACEHOLDER — troque pela cidade real da conta no Sicredi.
-  const PIX_CITY = "RIBEIRAO PRETO";
+  const PIX_CITY = "BRODOWSKI";
 
   // Valor da inscrição em reais. Deixe null para a pessoa digitar o valor
   // no app do banco na hora de pagar; ou coloque um número fixo, ex: 80.00
-  const PIX_VALOR = null;
+  const PIX_VALOR = 50.00;
   // ================================================================
 
   function crc16(payload){
@@ -649,7 +649,7 @@
   });
 
   // ---- EDIT HERE: paste the URL you get after deploying the Google Apps Script web app ----
-  const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxVvn8sYMK0brGyZ0elUC9n9quHVC2T8NfCKBU1-tacgDDtaoRa4Ccmj7ox_uGRGu2h1A/exec";
+  const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx8ytxyVAHwuSt2iHp6SuwJcVV_0Y35XiMfHGFAa6mqh4_WZtwa0-nd4FHxMLPh6u-hAw/exec";
 
   // Sends one registration to the Google Sheet. Uses no-cors because Apps Script
   // web apps don't return CORS headers by default — we can't read the response,
