@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inscrição — Masterclasses de Música | Recanto do Rio Pardo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#1b1815;
@@ -567,16 +567,14 @@
   // ================================================================
   // EDIT HERE — dados do Pix. Confira/edite antes de publicar:
   // ================================================================
-  // Chave Pix. O que você passou (11 62249875) parece incompleto para
-  // uma chave-telefone (falta o 9º dígito e o +55). Confirme copiando a
-  // chave diretamente do app do Sicredi e cole aqui exatamente como está.
-  const PIX_KEY = "16 992435581";
+  // Chave Pix (telefone). Formato oficial do Pix exige +55 na frente
+  // de chaves-telefone. Se não for esse o seu número, corrija abaixo.
+  const PIX_KEY = "+5516992435581";
 
-  // Nome do titular da conta, até 25 caracteres.
+  // Nome do titular da conta, até 25 caracteres (o BR Code corta o resto).
   const PIX_NAME = "Diego Albuquerque Januário da Silva";
 
   // Cidade do titular no cadastro do banco, até 15 caracteres, sem acento.
-  // PLACEHOLDER — troque pela cidade real da conta no Sicredi.
   const PIX_CITY = "BRODOWSKI";
 
   // Valor da inscrição em reais. Deixe null para a pessoa digitar o valor
@@ -627,14 +625,31 @@
     return payload + crc16(payload);
   }
 
-  function renderPix(){
+  // Preenche o valor/texto do Pix Copia e Cola. Isso NÃO depende da
+  // biblioteca de QR Code — sempre funciona, mesmo se o QR falhar.
+  function fillPixText(){
     const code = buildPixPayload();
     document.getElementById('pixCode').value = code;
-    document.getElementById('qrcode').innerHTML = '';
-    new QRCode(document.getElementById('qrcode'), { text: code, width: 172, height: 172 });
     document.getElementById('pixValueNote').textContent = PIX_VALOR
       ? `Valor da inscrição: R$ ${Number(PIX_VALOR).toFixed(2).replace('.', ',')}`
       : 'Digite o valor da inscrição no app do seu banco ao pagar.';
+    return code;
+  }
+
+  // Desenha o QR Code visual. Isolado em try/catch: se a biblioteca não
+  // carregar (rede, bloqueador etc.), mostramos um aviso no lugar do QR
+  // em vez de travar o restante da tela de pagamento.
+  function renderPix(){
+    const code = fillPixText();
+    const qrBox = document.getElementById('qrcode');
+    qrBox.innerHTML = '';
+    try{
+      if(typeof QRCode === 'undefined') throw new Error('Biblioteca de QR Code não carregou.');
+      new QRCode(qrBox, { text: code, width: 172, height: 172 });
+    }catch(err){
+      console.error('QR Code indisponível, use o código copia e cola:', err);
+      qrBox.innerHTML = '<p style="font-size:12px;color:#6e2b2b;padding:8px;text-align:center;">QR Code indisponível agora — use o código Pix abaixo.</p>';
+    }
   }
 
   document.getElementById('copyPixBtn').addEventListener('click', () => {
@@ -749,13 +764,15 @@
       instrumento: instrumento,
       status: 'Não Pago'
     }).finally(() => {
+      // Mostra a tela de confirmação primeiro — isso agora acontece
+      // independente do QR Code ter carregado ou não.
       document.getElementById('s-nome2').textContent = nome.split(' ')[0];
       document.getElementById('s-mc2').textContent = mc.value;
-      renderPix();
-
       document.getElementById('preSuccess').style.display = 'none';
       document.getElementById('success').style.display = 'block';
       document.getElementById('success').scrollIntoView({behavior:'smooth', block:'center'});
+
+      renderPix();
     });
   });
 </script>
