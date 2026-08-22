@@ -602,25 +602,17 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-  // ================================================================
-  // EDIT HERE — dados do Pix. Confira/edite antes de publicar:
-  // ================================================================
-  // Chave Pix (telefone). Formato oficial do Pix exige +55 na frente
-  // de chaves-telefone. Se não for esse o seu número, corrija abaixo.
+
+  // Dados do pix do Diego
   const PIX_KEY = "+5516992435581";
 
-  // Nome do titular da conta, até 25 caracteres (o BR Code corta o resto).
   const PIX_NAME = "Diego Albuquerque Januário da Silva";
 
-  // Cidade do titular no cadastro do banco, até 15 caracteres, sem acento.
   const PIX_CITY = "BRODOWSKI";
 
-  // Valor da inscrição em reais. Deixe null para a pessoa digitar o valor
-  // no app do banco na hora de pagar; ou coloque um número fixo, ex: 80.00
   const PIX_VALOR = 50.00;
-  // ================================================================
 
-  // Mostra o valor da inscrição lá no topo da página também.
+  // Mostra o valor da inscrição lá no topo da tela também
   document.getElementById('fact-valor').textContent = PIX_VALOR
     ? `R$ ${Number(PIX_VALOR).toFixed(2).replace('.', ',')}`
     : 'A combinar';
@@ -668,8 +660,7 @@
     return payload + crc16(payload);
   }
 
-  // Preenche o valor/texto do Pix Copia e Cola. Isso NÃO depende da
-  // biblioteca de QR Code — sempre funciona, mesmo se o QR falhar.
+  // Preenche o valor do Pix Copia e Cola. Isso não depende da biblioteca de QR Code. Sempre funciona, mesmo se o QR Code falhar.
   function fillPixText(){
     const code = buildPixPayload();
     document.getElementById('pixCode').value = code;
@@ -679,9 +670,7 @@
     return code;
   }
 
-  // Desenha o QR Code visual. Isolado em try/catch: se a biblioteca não
-  // carregar (rede, bloqueador etc.), mostramos um aviso no lugar do QR
-  // em vez de travar o restante da tela de pagamento.
+  // Desenha o QR Code visual. Isolado em try/catch. Se a biblioteca não carregar, mostra um aviso no lugar do QR Code em vez de travar o restante da tela de pagamento.
   function renderPix(){
     const code = fillPixText();
     const qrBox = document.getElementById('qrcode');
@@ -706,12 +695,9 @@
     });
   });
 
-  // ---- EDIT HERE: paste the URL you get after deploying the Google Apps Script web app ----
+  // Sempre colar aqui a URL do Google Apps Script depois do deploy
   const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx8ytxyVAHwuSt2iHp6SuwJcVV_0Y35XiMfHGFAa6mqh4_WZtwa0-nd4FHxMLPh6u-hAw/exec";
 
-  // Sends one registration to the Google Sheet. Uses no-cors because Apps Script
-  // web apps don't return CORS headers by default — we can't read the response,
-  // but the row still gets written on the sheet's side.
   function sendToSheet(data){
     if(!SHEET_WEBAPP_URL || SHEET_WEBAPP_URL.indexOf('COLE_AQUI') === 0){
       console.warn('SHEET_WEBAPP_URL não configurada — a inscrição não será salva na planilha.');
@@ -807,8 +793,7 @@
       instrumento: instrumento,
       status: 'Não Pago'
     }).finally(() => {
-      // Mostra a tela de confirmação primeiro — isso agora acontece
-      // independente do QR Code ter carregado ou não.
+      // Mostra a tela de confirmação primeiro independente do QR Code ter carregado ou não.
       document.getElementById('s-nome2').textContent = nome.split(' ')[0];
       document.getElementById('s-mc2').textContent = mc.value;
       document.getElementById('preSuccess').style.display = 'none';
