@@ -21,7 +21,7 @@ Este projeto foi criado para apoiar a organização de uma masterclass de músic
 
 Status
 
-✅ Concluído e Ativo para uso.
+✅ Concluído
 
 Contato
 LinkedIn: in/marcus-vinicius-antonio-ab761720a
